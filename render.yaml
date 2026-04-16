@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: transformacao-de-carreira
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
