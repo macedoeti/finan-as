@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "@acme/config/*": ["packages/config/*"],
+      "@acme/types/*": ["packages/types/src/*"],
+      "@acme/utils/*": ["packages/utils/src/*"],
+      "@acme/ui/*": ["packages/ui/src/*"]
+    }
+  }
+}
