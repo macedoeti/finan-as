@@ -1,6 +1,6 @@
 # API
 
-API NestJS com autenticacao JWT, refresh token, RBAC, auditoria e Prisma.
+API NestJS com autenticação JWT, refresh token, RBAC, auditoria e Prisma.
 
 ## Comandos
 
@@ -13,3 +13,13 @@ pnpm prisma:migrate
 pnpm prisma:migrate:dev
 pnpm prisma:seed
 ```
+
+## Módulos
+
+- Autenticação
+- Usuários
+- Perfis
+- Permissões
+- Auditoria
+- Dashboard
+- Configurações

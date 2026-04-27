@@ -1,23 +1,23 @@
 # Hardening Inicial
 
-## O que foi reforcado
+## O que foi reforçado
 
-- validacao de entrada com normalizacao de strings em DTOs sensiveis
-- `ParseUUIDPipe` para ids de usuario
+- validação de entrada com normalização de strings em DTOs sensíveis
+- `ParseUUIDPipe` para ids de usuário
 - filtro global de erros com `requestId`, `path`, `method` e logging
 - middleware de `requestId` e logging inicial de requests
-- `Cache-Control: no-store` nos endpoints de autenticacao
-- rate limit global e rate limit mais restritivo em login e refresh
-- revisao do armazenamento de tokens no frontend para manter apenas access e refresh token em `sessionStorage`
-- catalogo centralizado de permissoes e perfis para evitar drift entre seed, tipos e aplicacao
+- `Cache-Control: no-store` nos endpoints de autenticação
+- rate limit global e limites mais restritivos em login e refresh
+- revisão do armazenamento de tokens no frontend para manter apenas access e refresh token em `sessionStorage`
+- catálogo centralizado de permissões e perfis para evitar divergência entre seed, tipos e aplicação
 - auditoria preparada com campo `metadata` para contexto adicional
-- env validation mais estrita para segredos JWT e parametros operacionais
+- env validation mais estrita para segredos JWT e parâmetros operacionais
 
-## Observacoes
+## Observações
 
-- O refresh token ainda trafega no corpo da requisicao e fica em `sessionStorage`. Para producao, a recomendacao continua sendo cookie `httpOnly`, `Secure` e `SameSite`.
-- O throttling atual usa armazenamento em memoria, suficiente para ambiente local e MVP inicial. Em producao, o ideal e usar storage centralizado, como Redis.
-- O logging atual e inicial e estruturado o bastante para troubleshooting. Em producao, vale evoluir para logger JSON dedicado e stack de observabilidade.
+- O refresh token ainda trafega no corpo da requisição e fica em `sessionStorage`. Para produção, a recomendação continua sendo cookie `httpOnly`, `Secure` e `SameSite`.
+- O throttling atual usa armazenamento em memória, suficiente para ambiente local e MVP inicial. Em produção, o ideal é usar armazenamento centralizado, como Redis.
+- O logging atual é inicial e estruturado o bastante para troubleshooting. Em produção, vale evoluir para logger JSON dedicado e stack de observabilidade.
 
 ## Rate limit atual
 
@@ -25,7 +25,7 @@
 - login: `5` tentativas por `60` segundos
 - refresh: `10` tentativas por `60` segundos
 
-## Variaveis relevantes
+## Variáveis relevantes
 
 - `JWT_SECRET`
 - `JWT_REFRESH_SECRET`
@@ -41,4 +41,4 @@ O campo `metadata` em `audit_logs` agora permite anexar contexto como:
 - `method`
 - `path`
 
-Isso prepara a base para correlacao futura com logs, jobs, eventos e trilhas completas de investigacao.
+Isso prepara a base para correlação futura com logs, jobs, eventos e trilhas completas de investigação.

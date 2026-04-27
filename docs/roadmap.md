@@ -2,15 +2,15 @@
 
 ## Curto prazo
 
-- concluir testes e2e para auth e users
-- adicionar recuperacao de senha real
+- concluir testes ponta a ponta para autenticação e usuários
+- adicionar recuperação de senha real
 - criar tela de auditoria
 
-## Medio prazo
+## Médio prazo
 
-- melhorar dashboard com metricas reais
+- melhorar dashboard com métricas reais
 - introduzir upload de avatar
-- adicionar notificacoes e preferencias
+- adicionar notificações e preferências
 
 ## Longo prazo
 
