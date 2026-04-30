@@ -1,15 +1,15 @@
 import { PERMISSION_DEFINITIONS } from '@acme/types';
-import type { PermissionCode } from '@acme/types';
+import type { KnownPermissionCode, PermissionCode } from '@acme/types';
 
-export const PERMISSIONS: PermissionCode[] = PERMISSION_DEFINITIONS.map(
+export const PERMISSIONS: KnownPermissionCode[] = PERMISSION_DEFINITIONS.map(
   (permission) => permission.code,
 );
 
 const PERMISSION_LABELS = Object.fromEntries(
   PERMISSION_DEFINITIONS.map((permission) => [permission.code, permission.description]),
-) as Record<PermissionCode, string>;
+) as Record<string, string>;
 
-export const APP_NAME = 'Gestao Hub';
+export const APP_NAME = 'nucon';
 
 export function hasPermission(
   permissions: PermissionCode[] | undefined,

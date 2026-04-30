@@ -18,3 +18,132 @@ body {
 * {
   scrollbar-width: thin;
 }
+
+@keyframes confetti-drift {
+  0% {
+    transform: translateY(-10px) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(58px) rotate(220deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle-pulse {
+  0%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes champagne-pop {
+  0% {
+    transform: translateY(10px) scale(0.92);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.celebration-pop {
+  animation: champagne-pop 240ms ease-out;
+}
+
+.confetti-piece {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  opacity: 0;
+  animation: confetti-drift 1.8s ease-out infinite;
+}
+
+.confetti-delay-1 {
+  animation-delay: 0.2s;
+}
+
+.confetti-delay-2 {
+  animation-delay: 0.45s;
+}
+
+.confetti-delay-3 {
+  animation-delay: 0.7s;
+}
+
+.confetti-delay-4 {
+  animation-delay: 0.9s;
+}
+
+.sparkle {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 215, 0, 0.55) 45%, transparent 70%);
+  animation: sparkle-pulse 1.8s ease-in-out infinite;
+}
+
+.sparkle-sm {
+  height: 10px;
+  width: 10px;
+}
+
+.sparkle-md {
+  height: 14px;
+  width: 14px;
+}
+
+.sparkle-lg {
+  height: 18px;
+  width: 18px;
+}
+
+.champagne-glow {
+  background: radial-gradient(circle, rgba(18, 123, 74, 0.14) 0%, rgba(252, 211, 77, 0.18) 42%, transparent 72%);
+}
+
+.champagne-burst {
+  background: radial-gradient(circle, rgba(252, 211, 77, 0.32) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(6px);
+}
+
+.champagne-pop {
+  animation: champagne-pop 400ms ease-out;
+}
+
+.toast-float {
+  display: inline-block;
+  animation: toast-float 1.8s ease-in-out infinite;
+}
+
+.toast-delay-1 {
+  animation-delay: 0.2s;
+}
+
+.toast-delay-2 {
+  animation-delay: 0.45s;
+}

@@ -2,18 +2,24 @@
 
 ## Curto prazo
 
-- concluir testes ponta a ponta para autenticação e usuários
-- adicionar recuperação de senha real
-- criar tela de auditoria
+- introduzir recorrências financeiras em receitas e despesas
+- melhorar o modelo de lançamentos para suportar períodos definidos e recorrência indefinida
+- criar tela de recorrências com controle simples e filtros úteis
+- evoluir dashboard para visão de vida financeira, não só visão mensal
+- concluir recuperação de senha real
 
 ## Médio prazo
 
-- melhorar dashboard com métricas reais
-- introduzir upload de avatar
-- adicionar notificações e preferências
+- introduzir módulo de patrimônio
+- introduzir módulo de família e dependentes
+- permitir classificação de despesas por membro da família
+- criar visão consolidada de fluxo de caixa e patrimônio
+- adicionar objetivos e orçamentos
 
 ## Longo prazo
 
-- multitenancy
+- DRE pessoal completo
+- visão patrimonial histórica
+- automações financeiras e alertas
 - observabilidade completa
 - CI/CD por ambiente

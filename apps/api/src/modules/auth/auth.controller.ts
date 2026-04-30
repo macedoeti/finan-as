@@ -15,6 +15,7 @@ import { CurrentUser } from '../../shared/decorators/current-user.decorator';
 import type { AuthenticatedRequestUser } from '../../shared/types/authenticated-request-user';
 import { NoStoreInterceptor } from '../../shared/interceptors/no-store.interceptor';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { ChangePasswordDto } from './dto/change-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { AuthService } from './auth.service';
@@ -44,6 +45,18 @@ export class AuthController {
   @Get('me')
   me(@CurrentUser() user: AuthenticatedRequestUser) {
     return this.authService.me(user.sub);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Post('change-password')
+  @HttpCode(200)
+  changePassword(
+    @Body() dto: ChangePasswordDto,
+    @CurrentUser() user: AuthenticatedRequestUser,
+    @Req() req: Request,
+  ) {
+    return this.authService.changePassword(user.sub, dto, req);
   }
 
   @ApiBearerAuth()

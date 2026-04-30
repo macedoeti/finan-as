@@ -12,6 +12,7 @@ import { randomUUID } from 'crypto';
 import type { Request } from 'express';
 import { PrismaService } from '../prisma/prisma.service';
 import { RolesService } from '../roles/roles.service';
+import { ChangePasswordDto } from './dto/change-password.dto';
 import { LoginDto } from './dto/login.dto';
 import type {
   AccessTokenPayload,
@@ -248,6 +249,74 @@ export class AuthService {
     });
 
     return { success: true };
+  }
+
+  async changePassword(userId: string, dto: ChangePasswordDto, req: Request) {
+    const user = await this.prisma.user.findUniqueOrThrow({
+      where: { id: userId },
+      include: {
+        roles: {
+          include: {
+            role: {
+              include: {
+                permissions: {
+                  include: { permission: true },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const matchesCurrentPassword = await bcrypt.compare(dto.currentPassword, user.passwordHash);
+    if (!matchesCurrentPassword) {
+      throw new UnauthorizedException('A senha atual não confere. Confira o e-mail recebido e tente novamente.');
+    }
+
+    const isSamePassword = await bcrypt.compare(dto.newPassword, user.passwordHash);
+    if (isSamePassword) {
+      throw new ConflictException('Escolha uma nova senha diferente da provisória para seguir com segurança.');
+    }
+
+    const newPasswordHash = await bcrypt.hash(dto.newPassword, 12);
+
+    const updatedUser = await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        passwordHash: newPasswordHash,
+        requiresPasswordChange: false,
+      },
+      include: {
+        roles: {
+          include: {
+            role: {
+              include: {
+                permissions: {
+                  include: { permission: true },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    await this.auditLogsService.create({
+      userId,
+      action: 'auth.password.changed',
+      entity: 'user',
+      entityId: userId,
+      ipAddress: req.ip,
+      userAgent: req.headers['user-agent'],
+      metadata: getRequestMetadata(req),
+    });
+
+    return {
+      success: true,
+      user: this.rolesService.toUserSummary(updatedUser),
+      permissions: this.rolesService.extractPermissionCodes(updatedUser.roles),
+    };
   }
 
   private async issueSession(payload: AccessTokenPayload, req: Request) {

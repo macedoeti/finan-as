@@ -1,18 +1,17 @@
 'use client';
 
 import { useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useAuth } from '@/providers/auth-provider';
 import { navigationItems } from '@/config/navigation';
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
   const pathname = usePathname();
-  const { isAuthenticated, bootstrapComplete, permissions } = useAuth();
+  const { isAuthenticated, bootstrapComplete, permissions, user } = useAuth();
 
   useEffect(() => {
     if (bootstrapComplete && !isAuthenticated) {
-      router.replace('/login');
+      window.location.replace('/login');
       return;
     }
 
@@ -20,18 +19,42 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
     if (
       bootstrapComplete &&
       isAuthenticated &&
+      user?.requiresPasswordChange &&
+      pathname !== '/app/ajustar-senha'
+    ) {
+      window.location.replace('/app/ajustar-senha');
+      return;
+    }
+
+    if (
+      bootstrapComplete &&
+      isAuthenticated &&
+      !user?.requiresPasswordChange &&
+      pathname === '/app/ajustar-senha'
+    ) {
+      window.location.replace('/app/dashboard');
+      return;
+    }
+
+    if (
+      bootstrapComplete &&
+      isAuthenticated &&
       matchedRoute?.permission &&
       !permissions.includes(matchedRoute.permission)
     ) {
-      router.replace('/app/unauthorized');
+      window.location.replace('/app/unauthorized');
     }
-  }, [bootstrapComplete, isAuthenticated, pathname, permissions, router]);
+  }, [bootstrapComplete, isAuthenticated, pathname, permissions, user?.requiresPasswordChange]);
 
   if (!bootstrapComplete) {
     return <div className="flex min-h-screen items-center justify-center">Carregando...</div>;
   }
 
   if (!isAuthenticated) {
+    return null;
+  }
+
+  if (user?.requiresPasswordChange && pathname !== '/app/ajustar-senha') {
     return null;
   }
 

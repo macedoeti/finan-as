@@ -98,6 +98,8 @@ export class UsersService {
         email: normalizedEmail,
         passwordHash,
         phone: dto.phone,
+        birthDate: dto.birthDate ? new Date(dto.birthDate) : null,
+        incomeRange: dto.incomeRange,
         status: dto.status ?? UserStatus.ACTIVE,
         roles: {
           createMany: {
@@ -175,6 +177,13 @@ export class UsersService {
           name: dto.name,
           email: normalizedEmail,
           phone: dto.phone,
+          birthDate:
+            dto.birthDate !== undefined
+              ? dto.birthDate
+                ? new Date(dto.birthDate)
+                : null
+              : undefined,
+          incomeRange: dto.incomeRange,
           status: dto.status,
           passwordHash,
         },

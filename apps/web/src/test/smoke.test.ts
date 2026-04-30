@@ -3,6 +3,6 @@ import { initials } from '@acme/utils';
 
 describe('initials', () => {
   it('returns initials from the first two name chunks', () => {
-    expect(initials('Gestao Hub')).toBe('GH');
+    expect(initials('nucon financeiro')).toBe('NF');
   });
 });

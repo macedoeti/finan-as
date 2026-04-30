@@ -4,6 +4,7 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './shared/filters/all-exceptions.filter';
+import { buildValidationException } from './shared/validation/validation-exception.factory';
 
 async function bootstrap() {
   const bootstrapLogger = new Logger('Bootstrap');
@@ -26,6 +27,7 @@ async function bootstrap() {
       whitelist: true,
       transform: true,
       forbidNonWhitelisted: true,
+      exceptionFactory: buildValidationException,
       transformOptions: {
         enableImplicitConversion: true,
       },
@@ -36,8 +38,8 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(
     app,
     new DocumentBuilder()
-      .setTitle('Gestao Hub API')
-      .setDescription('API base para sistema de gestao com auth, RBAC e auditoria')
+      .setTitle('nucon API')
+      .setDescription('API da plataforma nucon para gestão financeira pessoal')
       .setVersion('0.1.0')
       .addBearerAuth()
       .build(),

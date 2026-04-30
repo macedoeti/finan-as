@@ -1,6 +1,6 @@
 # Sistema de Gestão Monorepo
 
-Base profissional para um sistema de gestão web responsivo com arquitetura preparada para evolução, autenticação segura, RBAC, auditoria e ambiente local com ou sem Docker.
+Base profissional para o `nucon`, uma plataforma de gestão da vida financeira pessoal e familiar com arquitetura preparada para evolução, autenticação segura, RBAC, auditoria e ambiente local com ou sem Docker.
 
 ## Tecnologias
 
@@ -43,6 +43,14 @@ docs/
 - Auditoria
 - Dashboard
 - Configurações básicas
+
+## Direção de produto
+
+O `nucon` está evoluindo para ir além do controle mensal de gastos. A proposta é centralizar a vida financeira do cliente em uma experiência simples, rápida e acolhedora, cobrindo receitas, despesas, recorrências, patrimônio, família, metas e DRE pessoal.
+
+Documentação de visão:
+
+- [Direção de produto](./docs/product-direction.md)
 
 ## Como subir localmente
 

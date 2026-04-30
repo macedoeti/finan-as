@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Gestao Hub',
-    short_name: 'GestaoHub',
-    description: 'Sistema de gestao responsivo preparado para PWA.',
+    name: 'nucon',
+    short_name: 'nucon',
+    description: 'No controle sem controle!',
     start_url: '/',
     display: 'standalone',
     background_color: '#f7f2ea',

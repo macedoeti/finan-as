@@ -4,6 +4,65 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api';
 const ACCESS_TOKEN_KEY = 'auth.accessToken';
 const REFRESH_TOKEN_KEY = 'auth.refreshToken';
 
+export class ApiRequestError extends Error {
+  constructor(
+    message: string,
+    readonly statusCode?: number,
+    readonly fieldErrors?: Record<string, string[]>,
+  ) {
+    super(message);
+    this.name = 'ApiRequestError';
+  }
+}
+
+function extractErrorData(payload: unknown) {
+  const errorPayload =
+    typeof payload === 'object' && payload !== null && 'error' in payload
+      ? (payload as { error?: unknown }).error
+      : payload;
+
+  if (typeof errorPayload === 'string') {
+    return { message: errorPayload, fieldErrors: undefined as Record<string, string[]> | undefined };
+  }
+
+  if (typeof errorPayload === 'object' && errorPayload !== null) {
+    const messageValue = (errorPayload as { message?: unknown }).message;
+    const fieldErrorsValue = (errorPayload as { fieldErrors?: unknown }).fieldErrors;
+    const fieldErrors = Array.isArray(fieldErrorsValue)
+      ? Object.fromEntries(
+          fieldErrorsValue
+            .filter(
+              (item): item is { field: string; messages: string[] } =>
+                typeof item === 'object' &&
+                item !== null &&
+                typeof (item as { field?: unknown }).field === 'string' &&
+                Array.isArray((item as { messages?: unknown }).messages),
+            )
+            .map((item) => [item.field, item.messages]),
+        )
+      : undefined;
+
+    if (Array.isArray(messageValue)) {
+      return {
+        message: messageValue.join(' '),
+        fieldErrors,
+      };
+    }
+
+    if (typeof messageValue === 'string') {
+      return {
+        message: messageValue,
+        fieldErrors,
+      };
+    }
+  }
+
+  return {
+    message: 'Não foi possível concluir a ação agora. Tente novamente em instantes.',
+    fieldErrors: undefined as Record<string, string[]> | undefined,
+  };
+}
+
 function getStorage() {
   if (typeof window === 'undefined') {
     return null;
@@ -112,15 +171,10 @@ async function request<T>(path: string, init?: RequestInit, retryOnAuthError = t
   }
 
   if (!response.ok) {
-    const error = (await response.json().catch(() => null)) as
-      | { error?: { message?: string } | string }
-      | null;
+    const payload: unknown = await response.json().catch(() => null);
+    const error = extractErrorData(payload);
 
-    throw new Error(
-      typeof error?.error === 'object'
-        ? error.error.message ?? 'Falha na requisicao'
-        : error?.error ?? 'Falha na requisicao',
-    );
+    throw new ApiRequestError(error.message, response.status, error.fieldErrors);
   }
 
   return response.json() as Promise<T>;
@@ -137,5 +191,9 @@ export const apiClient = {
     request<T>(path, {
       method: 'PATCH',
       body: JSON.stringify(body),
+    }),
+  delete: <T>(path: string) =>
+    request<T>(path, {
+      method: 'DELETE',
     }),
 };

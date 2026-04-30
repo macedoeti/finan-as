@@ -1,7 +1,12 @@
 import { Module } from '@nestjs/common';
+import { AuditLogsModule } from '../audit-logs/audit-logs.module';
+import { MailModule } from '../mail/mail.module';
 import { SettingsController } from './settings.controller';
+import { SettingsService } from './settings.service';
 
 @Module({
+  imports: [MailModule, AuditLogsModule],
   controllers: [SettingsController],
+  providers: [SettingsService],
 })
 export class SettingsModule {}

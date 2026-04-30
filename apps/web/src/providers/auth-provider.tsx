@@ -8,10 +8,16 @@ import {
   getCachedAuthState,
   persistAuthSession,
 } from '@/lib/api-client';
+import { protectFinancialValues } from './privacy-provider';
 
 interface LoginPayload {
   email: string;
   password: string;
+}
+
+interface ChangePasswordPayload {
+  currentPassword: string;
+  newPassword: string;
 }
 
 interface AuthContextValue {
@@ -21,7 +27,8 @@ interface AuthContextValue {
   bootstrapComplete: boolean;
   isLoading: boolean;
   error: string | null;
-  login: (payload: LoginPayload) => Promise<void>;
+  login: (payload: LoginPayload) => Promise<AuthSession>;
+  changePassword: (payload: ChangePasswordPayload) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -75,10 +82,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const session = await apiClient.post<AuthSession>('/auth/login', payload);
       persistAuthSession(session);
+      protectFinancialValues();
       setUser(session.user);
       setPermissions(session.permissions);
+      return session;
     } catch (caughtError) {
       setError(caughtError instanceof Error ? caughtError.message : 'Falha ao autenticar');
+      throw caughtError;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const changePassword = async (payload: ChangePasswordPayload) => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const response = await apiClient.post<{
+        success: true;
+        user: UserSummary;
+        permissions: PermissionCode[];
+      }>('/auth/change-password', payload);
+      setUser(response.user);
+      setPermissions(response.permissions);
+    } catch (caughtError) {
+      setError(caughtError instanceof Error ? caughtError.message : 'Falha ao atualizar a senha');
       throw caughtError;
     } finally {
       setIsLoading(false);
@@ -93,6 +122,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     clearAuthSession();
+    protectFinancialValues();
     setUser(null);
     setPermissions([]);
   };
@@ -105,6 +135,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     isLoading,
     error,
     login,
+    changePassword,
     logout,
   };
 

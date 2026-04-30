@@ -1,9 +1,10 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { UserStatus } from '@prisma/client';
+import { IncomeRange, UserStatus } from '@prisma/client';
 import {
   ArrayNotEmpty,
   IsArray,
+  IsDateString,
   IsEmail,
   IsEnum,
   IsOptional,
@@ -40,6 +41,16 @@ export class CreateUserDto {
   @IsOptional()
   @IsPhoneNumber('BR')
   phone?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsDateString()
+  birthDate?: string;
+
+  @ApiPropertyOptional({ enum: IncomeRange })
+  @IsOptional()
+  @IsEnum(IncomeRange)
+  incomeRange?: IncomeRange;
 
   @ApiPropertyOptional({ enum: UserStatus, default: UserStatus.ACTIVE })
   @IsOptional()

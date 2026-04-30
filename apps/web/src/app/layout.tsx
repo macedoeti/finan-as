@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { APP_NAME } from '@acme/utils';
 import { AuthProvider } from '@/providers/auth-provider';
+import { FeedbackProvider } from '@/providers/feedback-provider';
+import { PrivacyProvider } from '@/providers/privacy-provider';
 
 export const metadata: Metadata = {
   title: APP_NAME,
-  description: 'Sistema de gestao responsivo com autenticacao segura e RBAC.',
+  description: 'nucon: no controle sem controle, com uma vida financeira mais clara e leve.',
   manifest: '/manifest.webmanifest',
 };
 
@@ -24,7 +26,11 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body className="font-sans">
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <PrivacyProvider>
+            <FeedbackProvider>{children}</FeedbackProvider>
+          </PrivacyProvider>
+        </AuthProvider>
       </body>
     </html>
   );

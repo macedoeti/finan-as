@@ -8,5 +8,11 @@ export function useSettings() {
     supportEmail: string;
     locale: string;
     timezone: string;
+    emailDelivery: {
+      configured: boolean;
+      fromEmail: string | null;
+      fromName: string | null;
+      hostLabel: string | null;
+    };
   }>('/settings/basic');
 }
