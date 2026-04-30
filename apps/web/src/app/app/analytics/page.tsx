@@ -38,7 +38,7 @@ export default function AnalyticsPage() {
 
   const periodPeak = useMemo(
     () =>
-      data?.monthlyTrend.length
+      data?.monthlyTrend?.length
         ? Math.max(...data.monthlyTrend.map((item) => Math.max(item.income, item.expense, Math.abs(item.net))))
         : 0,
     [data?.monthlyTrend],
@@ -46,7 +46,7 @@ export default function AnalyticsPage() {
 
   const yearPeak = useMemo(
     () =>
-      data?.yearTrend.length
+      data?.yearTrend?.length
         ? Math.max(...data.yearTrend.map((item) => Math.max(item.income, item.expense, Math.abs(item.net))))
         : 0,
     [data?.yearTrend],
@@ -54,14 +54,14 @@ export default function AnalyticsPage() {
 
   const historicalPeak = useMemo(
     () =>
-      data?.historicalYears.length
+      data?.historicalYears?.length
         ? Math.max(...data.historicalYears.map((item) => Math.max(item.income, item.expense, Math.abs(item.net))))
         : 0,
     [data?.historicalYears],
   );
 
   const strongestMonth = useMemo(() => {
-    if (!data?.monthlyTrend.length) {
+    if (!data?.monthlyTrend?.length) {
       return null;
     }
 
@@ -71,7 +71,7 @@ export default function AnalyticsPage() {
   }, [data?.monthlyTrend]);
 
   const bestYear = useMemo(() => {
-    if (!data?.historicalYears.length) {
+    if (!data?.historicalYears?.length) {
       return null;
     }
 
@@ -80,30 +80,30 @@ export default function AnalyticsPage() {
       .reduce((best, item) => (item.net > best.net ? item : best), data.historicalYears[0]!);
   }, [data?.historicalYears]);
 
-  const comparisonDelta = (data?.headline.currentNet ?? 0) - (data?.comparison.averageMonthlyNet ?? 0);
-  const annualNet = data?.yearlyComparison.currentNet ?? 0;
-  const annualDelta = data?.yearlyComparison.netDelta ?? 0;
-  const annualGrowthRate = data?.yearlyComparison.netGrowthRate ?? 0;
+  const comparisonDelta = (data?.headline?.currentNet ?? 0) - (data?.comparison?.averageMonthlyNet ?? 0);
+  const annualNet = data?.yearlyComparison?.currentNet ?? 0;
+  const annualDelta = data?.yearlyComparison?.netDelta ?? 0;
+  const annualGrowthRate = data?.yearlyComparison?.netGrowthRate ?? 0;
 
   const headlineCards = [
     {
       label: 'Receitas médias do período',
-      value: formatCurrency(data?.headline.currentIncome ?? 0),
+      value: formatCurrency(data?.headline?.currentIncome ?? 0),
       tone: 'text-emerald-700',
     },
     {
       label: 'Despesas médias do período',
-      value: formatCurrency(data?.headline.currentExpense ?? 0),
+      value: formatCurrency(data?.headline?.currentExpense ?? 0),
       tone: 'text-rose-700',
     },
     {
       label: 'Resultado atual',
-      value: formatCurrency(data?.headline.currentNet ?? 0),
-      tone: (data?.headline.currentNet ?? 0) >= 0 ? 'text-ink' : 'text-rose-700',
+      value: formatCurrency(data?.headline?.currentNet ?? 0),
+      tone: (data?.headline?.currentNet ?? 0) >= 0 ? 'text-ink' : 'text-rose-700',
     },
     {
       label: 'Taxa de respiro',
-      value: formatPercentage(data?.headline.savingsRate ?? 0),
+      value: formatPercentage(data?.headline?.savingsRate ?? 0),
       tone: 'text-sky-700',
       isPercent: true,
     },
@@ -203,7 +203,7 @@ export default function AnalyticsPage() {
               </p>
             </div>
             <span className="rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">
-              {data?.yearlyComparison.currentYear ?? new Date().getFullYear()}
+              {data?.yearlyComparison?.currentYear ?? new Date().getFullYear()}
             </span>
           </div>
 
@@ -224,7 +224,7 @@ export default function AnalyticsPage() {
             </div>
             <div className="min-w-0 overflow-hidden rounded-[1.5rem] border border-slate-100 bg-slate-50/90 p-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-                Comparativo com {data?.yearlyComparison.previousYear ?? '--'}
+                Comparativo com {data?.yearlyComparison?.previousYear ?? '--'}
               </p>
               <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
                 Resultado acima ou abaixo do ano anterior
@@ -299,7 +299,7 @@ export default function AnalyticsPage() {
               </p>
             </div>
             <span className="rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">
-              {data?.period.selectedYear ?? selectedYear}
+              {data?.period?.selectedYear ?? selectedYear}
             </span>
           </div>
 
@@ -371,7 +371,7 @@ export default function AnalyticsPage() {
               </p>
             </div>
             <span className="rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">
-              {data?.period.months ?? months} meses
+              {data?.period?.months ?? months} meses
             </span>
           </div>
 
@@ -434,11 +434,11 @@ export default function AnalyticsPage() {
             <div className="mt-4 grid gap-3">
               <div className="rounded-[1.4rem] border border-slate-100 bg-slate-50/90 p-4">
                 <p className="text-sm text-slate-500">Faixa de renda</p>
-                <p className="mt-2 text-lg font-bold text-ink">{data?.profile.incomeLabel ?? '--'}</p>
+                <p className="mt-2 text-lg font-bold text-ink">{data?.profile?.incomeLabel ?? '--'}</p>
               </div>
               <div className="rounded-[1.4rem] border border-slate-100 bg-slate-50/90 p-4">
                 <p className="text-sm text-slate-500">Faixa de idade</p>
-                <p className="mt-2 text-lg font-bold text-ink">{data?.profile.ageBand ?? '--'}</p>
+                <p className="mt-2 text-lg font-bold text-ink">{data?.profile?.ageBand ?? '--'}</p>
               </div>
               <div className="rounded-[1.4rem] border border-slate-100 bg-slate-50/90 p-4">
                 <p className="text-sm text-slate-500">Melhor mês recente</p>
@@ -459,16 +459,16 @@ export default function AnalyticsPage() {
             <div className="mt-4 grid gap-3">
               <div className="rounded-[1.4rem] border border-slate-100 bg-slate-50/90 p-4">
                 <p className="text-sm text-slate-500">Grupo de comparação</p>
-                <p className="mt-2 text-base font-bold text-ink">{data?.comparison.cohortLabel ?? '--'}</p>
+                <p className="mt-2 text-base font-bold text-ink">{data?.comparison?.cohortLabel ?? '--'}</p>
                 <p className="mt-1 text-sm text-slate-500">
-                  {data?.comparison.sampleSize ?? 0} perfil(is) na leitura
+                  {data?.comparison?.sampleSize ?? 0} perfil(is) na leitura
                 </p>
               </div>
               <div className="rounded-[1.4rem] border border-slate-100 bg-slate-50/90 p-4">
                 <p className="text-sm text-slate-500">Resultado médio do grupo</p>
                 <MoneyValue
                   className="mt-2 block text-xl font-black text-ink"
-                  value={formatCurrency(data?.comparison.averageMonthlyNet ?? 0)}
+                  value={formatCurrency(data?.comparison?.averageMonthlyNet ?? 0)}
                 />
               </div>
               <div className="rounded-[1.4rem] border border-slate-100 bg-slate-50/90 p-4">

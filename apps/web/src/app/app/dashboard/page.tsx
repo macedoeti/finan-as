@@ -30,23 +30,23 @@ export default function DashboardPage() {
   const annualCards = [
     {
       label: 'Resultado do ano',
-      value: formatCurrency(analytics.data?.yearlyComparison.currentNet ?? 0),
+      value: formatCurrency(analytics.data?.yearlyComparison?.currentNet ?? 0),
       tone:
-        (analytics.data?.yearlyComparison.currentNet ?? 0) >= 0 ? 'text-emerald-700' : 'text-rose-700',
+        (analytics.data?.yearlyComparison?.currentNet ?? 0) >= 0 ? 'text-emerald-700' : 'text-rose-700',
       isMoney: true,
     },
     {
-      label: `Comparativo com ${analytics.data?.yearlyComparison.previousYear ?? 'o ano passado'}`,
-      value: `${(analytics.data?.yearlyComparison.netDelta ?? 0) >= 0 ? '+' : ''}${formatCurrency(analytics.data?.yearlyComparison.netDelta ?? 0)}`,
+      label: `Comparativo com ${analytics.data?.yearlyComparison?.previousYear ?? 'o ano passado'}`,
+      value: `${(analytics.data?.yearlyComparison?.netDelta ?? 0) >= 0 ? '+' : ''}${formatCurrency(analytics.data?.yearlyComparison?.netDelta ?? 0)}`,
       tone:
-        (analytics.data?.yearlyComparison.netDelta ?? 0) >= 0 ? 'text-sky-700' : 'text-rose-700',
+        (analytics.data?.yearlyComparison?.netDelta ?? 0) >= 0 ? 'text-sky-700' : 'text-rose-700',
       isMoney: true,
     },
     {
       label: 'Crescimento anual',
-      value: formatGrowthRate(analytics.data?.yearlyComparison.netGrowthRate ?? 0),
+      value: formatGrowthRate(analytics.data?.yearlyComparison?.netGrowthRate ?? 0),
       tone:
-        (analytics.data?.yearlyComparison.netGrowthRate ?? 0) >= 0 ? 'text-sky-700' : 'text-rose-700',
+        (analytics.data?.yearlyComparison?.netGrowthRate ?? 0) >= 0 ? 'text-sky-700' : 'text-rose-700',
       isMoney: false,
     },
   ];
@@ -63,7 +63,7 @@ export default function DashboardPage() {
       <section className="flex flex-col gap-2">
         <h1 className="text-2xl font-bold text-ink">Dashboard financeiro</h1>
         <p className="text-sm text-slate-500">
-          Resumo de {data?.period.label ?? 'carregando período atual'} para acompanhar sua vida
+          Resumo de {data?.period?.label ?? 'carregando período atual'} para acompanhar sua vida
           financeira com clareza.
         </p>
       </section>
@@ -72,25 +72,25 @@ export default function DashboardPage() {
         {[
           {
             label: 'Receitas do mês',
-            value: formatCurrency(data?.metrics.totalIncome ?? 0),
+            value: formatCurrency(data?.metrics?.totalIncome ?? 0),
             tone: 'text-emerald-700',
             isMoney: true,
           },
           {
             label: 'Despesas do mês',
-            value: formatCurrency(data?.metrics.totalExpense ?? 0),
+            value: formatCurrency(data?.metrics?.totalExpense ?? 0),
             tone: 'text-rose-700',
             isMoney: true,
           },
           {
             label: 'Resultado do mês',
-            value: formatCurrency(data?.metrics.netResult ?? 0),
-            tone: (data?.metrics.netResult ?? 0) >= 0 ? 'text-ink' : 'text-rose-700',
+            value: formatCurrency(data?.metrics?.netResult ?? 0),
+            tone: (data?.metrics?.netResult ?? 0) >= 0 ? 'text-ink' : 'text-rose-700',
             isMoney: true,
           },
           {
             label: 'Contas ativas',
-            value: String(data?.metrics.activeAccounts ?? 0),
+            value: String(data?.metrics?.activeAccounts ?? 0),
             tone: 'text-ink',
             isMoney: false,
           },
@@ -179,16 +179,16 @@ export default function DashboardPage() {
           <p className="text-sm text-slate-500">Patrimônio atual</p>
           <MoneyValue
             className="mt-3 block text-3xl font-bold text-ink"
-            value={formatCurrency(data?.metrics.totalAssets ?? 0)}
+            value={formatCurrency(data?.metrics?.totalAssets ?? 0)}
           />
           <p className="mt-2 text-sm text-slate-500">
-            {data?.metrics.assetCount ?? 0} itens patrimoniais ativos
+            {data?.metrics?.assetCount ?? 0} itens patrimoniais ativos
           </p>
         </Card>
 
         <Card className="bg-white/85">
           <p className="text-sm text-slate-500">Dependentes</p>
-          <p className="mt-3 text-3xl font-bold text-ink">{String(data?.metrics.dependentCount ?? 0)}</p>
+          <p className="mt-3 text-3xl font-bold text-ink">{String(data?.metrics?.dependentCount ?? 0)}</p>
           <p className="mt-2 text-sm text-slate-500">
             Pessoas que impactam diretamente seu planejamento
           </p>
@@ -198,7 +198,7 @@ export default function DashboardPage() {
           <p className="text-sm text-slate-500">Impacto familiar mensal</p>
           <MoneyValue
             className="mt-3 block text-3xl font-bold text-rose-700"
-            value={formatCurrency(data?.metrics.totalFamilyCost ?? 0)}
+            value={formatCurrency(data?.metrics?.totalFamilyCost ?? 0)}
           />
           <p className="mt-2 text-sm text-slate-500">
             Custos estimados com dependentes e apoio familiar
@@ -246,7 +246,7 @@ export default function DashboardPage() {
             </div>
             <MoneyValue
               className="mt-4 block text-3xl font-bold text-amber-700"
-              value={formatCurrency(data?.metrics.plannedExpense ?? 0)}
+              value={formatCurrency(data?.metrics?.plannedExpense ?? 0)}
             />
           </Card>
 
